@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADHYAN SARTHAK | Dev-Gamer Console</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500;700&family=Orbitron:wght@400;900&display=swap');
+
+        :root { 
+            --cyan: #00f2ff; 
+            --dark-cyan: #004d4d;
+            --bg: #050505; 
+            --panel: rgba(20, 25, 30, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px; /* Cyber Grid Background */
+            color: #fff; min-height: 100vh; font-family: 'Fira Code', monospace;
+            border: 4px solid var(--cyan);
+        }
+
+        /* HEADER SETUP - GAMER LOOK */
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 2px solid var(--cyan);
+            box-shadow: 0 0 20px var(--dark-cyan);
+        }
+
+        .brand-zone { display: flex; align-items: center; gap: 25px; }
+        
+        /* SEQUENCE REMAINS: UPLOAD -> LOGO -> NAME */
+        .upload-trigger {
+            width: 45px; height: 45px; border-radius: 50%;
+            background: transparent; border: 2px dashed var(--cyan);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: var(--cyan); font-size: 18px;
+        }
+        .upload-trigger:hover { background: var(--cyan); color: #000; box-shadow: 0 0 15px var(--cyan); }
+
+        #logoImg { 
+            width: 60px; height: 60px; border-radius: 12px; 
+            object-fit: cover; border: 2px solid var(--cyan); display: none;
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        .brand-name { 
+            font-family: 'Orbitron', sans-serif; font-size: 22px; 
+            font-weight: 900; letter-spacing: 3px;
+            text-shadow: 0 0 10px var(--cyan);
+        }
+
+        /* SEARCH STATION */
+        .main-ui { max-width: 900px; margin: 60px auto; padding: 0 20px; text-align: center; }
+        
+        .search-console {
+            width: 100%; padding: 25px; border-radius: 5px;
+            background: var(--panel); border: 1px solid var(--cyan);
+            color: var(--cyan); font-size: 1.5rem; outline: none;
+            font-family: 'Fira Code', monospace;
+            box-shadow: inset 0 0 10px var(--dark-cyan);
+        }
+        .search-console:focus { box-shadow: 0 0 30px var(--dark-cyan); transform: scale(1.02); }
+
+        .btn-magic {
+            margin-top: 30px; padding: 15px 45px; background: transparent;
+            color: var(--cyan); border: 2px solid var(--cyan);
+            font-family: 'Orbitron', sans-serif; font-weight: bold;
+            cursor: pointer; letter-spacing: 2px;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%); /* Gamer Shape */
+        }
+        .btn-magic:hover { background: var(--cyan); color: #000; box-shadow: 0 0 30px var(--cyan); }
+
+        /* DEV GRID */
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 25px; max-width: 1300px; margin: 40px auto; padding: 20px;
+        }
+
+        .portal {
+            background: var(--panel); border-radius: 0; padding: 35px 20px;
+            text-align: center; text-decoration: none; color: white;
+            border-left: 3px solid var(--cyan); position: relative;
+            overflow: hidden;
+        }
+        .portal:hover {
+            background: rgba(0, 242, 255, 0.1);
+            transform: skew(-5deg) translateY(-5px);
+            box-shadow: -10px 10px 0px var(--cyan);
+        }
+        .portal i { font-size: 45px; color: var(--cyan); margin-bottom: 20px; filter: drop-shadow(0 0 5px var(--cyan)); }
+        .portal span { display: block; font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+
+        .del-btn { position: absolute; top: 8px; right: 8px; color: #ff3e3e; opacity: 0.3; cursor: pointer; }
+        .del-btn:hover { opacity: 1; }
+
+        /* MODAL - SYSTEM OVERRIDE */
+        #modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+            z-index: 10000; backdrop-filter: blur(15px);
+        }
+        .modal-body {
+            background: #000; width: 800px; margin: 5vh auto; border: 2px solid var(--cyan);
+            padding: 30px; height: 90vh; display: flex; flex-direction: column;
+        }
+        .icon-vault {
+            display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px;
+            overflow-y: auto; background: #050505; padding: 15px; flex: 1;
+            border: 1px solid #222;
+        }
+        .i-opt { padding: 12px; font-size: 20px; color: #333; cursor: pointer; border: 1px solid transparent; }
+        .i-opt:hover { color: var(--cyan); border-color: var(--cyan); }
+        .i-opt.active { color: #000; background: var(--cyan); }
+
+        input {
+            width: 100%; padding: 15px; background: #111; border: 1px solid #333;
+            color: var(--cyan); margin-bottom: 10px; outline: none; font-family: 'Fira Code';
+        }
+
+        #clock { font-family: 'Orbitron'; color: var(--cyan); font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="brand-zone">
+        <label class="upload-trigger"><i class="fas fa-terminal"></i><input type="file" style="display:none;" onchange="up(event)"></label>
+        <img id="logoImg" src="">
+        <div class="brand-name">ADHYAN SARTHAK WEB</div>
+    </div>
+    <div id="clock">00:00:00</div>
+</header>
+
+<div class="main-ui">
+    <input type="text" id="search" class="search-console" placeholder="[RUN] search_database..." onkeyup="filter(event)">
+    <button class="btn-magic" onclick="toggleM(true)">+ INITIALIZE PORTAL</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div id="modal">
+    <div class="modal-body">
+        <h2 style="font-family: 'Orbitron'; color: var(--cyan); margin-bottom: 20px;">SYSTEM_ADD_PORTAL</h2>
+        <input type="text" id="pName" placeholder="PORTAL_NAME">
+        <input type="text" id="pUrl" placeholder="TARGET_URL">
+        <input type="text" id="iSearch" placeholder="SEARCH_ICONS_DATABASE..." onkeyup="searchI()" style="border-color: var(--dark-cyan);">
+        <div class="icon-vault" id="vault"></div>
+        <div style="display: flex; gap: 15px; margin-top: 20px;">
+            <button class="btn-magic" style="flex:1;" onclick="save()">SAVE_CONFIG</button>
+            <button class="btn-magic" style="flex:1; border-color: #444; color: #444;" onclick="toggleM(false)">EXIT</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const icons = ['fas fa-code','fas fa-terminal','fas fa-gamepad','fas fa-ghost','fas fa-robot','fas fa-database','fas fa-microchip','fas fa-server','fas fa-network-wired','fas fa-code-branch','fas fa-fingerprint','fas fa-shield-alt','fas fa-laptop-code','fas fa-keyboard','fas fa-mouse','fas fa-headphones','fas fa-display','fas fa-bolt','fas fa-rocket','fas fa-brain','fas fa-atom','fas fa-dragon','fas fa-mask','fas fa-user-secret','fas fa-file-code','fab fa-github','fab fa-python','fab fa-js','fab fa-react','fab fa-html5','fab fa-css3-alt','fab fa-node-js','fab fa-unity','fab fa-xbox','fab fa-playstation','fab fa-steam','fab fa-discord','fab fa-twitch','fab fa-google','fab fa-youtube','fas fa-globe','fas fa-link','fas fa-power-off','fas fa-satellite','fas fa-space-shuttle','fas fa-vr-cardboard','fas fa-compact-disc','fas fa-dice-d20'];
+
+    let selI = 'fas fa-terminal';
+
+    window.onload = () => {
+        loadL();
+        if(!localStorage.getItem('devMatrix')) {
+            localStorage.setItem('devMatrix', JSON.stringify([
+                {n:"VS CODE", u:"https://vscode.dev/", i:"fas fa-code"},
+                {n:"GITHUB", u:"https://github.com/", i:"fab fa-github"},
+                {n:"STEAM", u:"https://store.steampowered.com/", i:"fab fa-steam"}
+            ]));
+        }
+        render();
+        pop(icons);
+    };
+
+    function pop(list) {
+        const v = document.getElementById('vault'); v.innerHTML = "";
+        list.forEach(i => {
+            const d = document.createElement('div'); d.className = 'i-opt'; d.innerHTML = `<i class="${i}"></i>`;
+            d.onclick = () => { document.querySelectorAll('.i-opt').forEach(x => x.classList.remove('active')); d.classList.add('active'); selI = i; };
+            v.appendChild(d);
+        });
+    }
+
+    function searchI() {
+        let q = document.getElementById('iSearch').value.toLowerCase();
+        const filtered = icons.filter(i => i.includes(q));
+        pop(filtered.length > 0 ? filtered : icons);
+    }
+
+    function render() {
+        const g = document.getElementById('grid'); g.innerHTML = "";
+        const data = JSON.parse(localStorage.getItem('devMatrix'));
+        data.forEach((p, idx) => {
+            const d = document.createElement('div'); d.className = 'portal';
+            d.innerHTML = `<a href="${p.u}" target="_blank" style="text-decoration:none; color:inherit;"><i class="${p.i}"></i><span>${p.n}</span></a><i class="fas fa-times del-btn" onclick="kill(${idx})"></i>`;
+            g.appendChild(d);
+        });
+    }
+
+    function save() {
+        const n = document.getElementById('pName').value;
+        let u = document.getElementById('pUrl').value;
+        if(!n || !u) return;
+        if(!u.startsWith('http')) u = 'https://' + u;
+        const data = JSON.parse(localStorage.getItem('devMatrix'));
+        data.push({n, u, i:selI});
+        localStorage.setItem('devMatrix', JSON.stringify(data));
+        render(); toggleM(false);
+    }
+
+    function kill(idx) {
+        const data = JSON.parse(localStorage.getItem('devMatrix'));
+        data.splice(idx, 1);
+        localStorage.setItem('devMatrix', JSON.stringify(data));
+        render();
+    }
+
+    function up(e) {
+        const r = new FileReader();
+        r.onload = () => { localStorage.setItem('devLogo', r.result); loadL(); };
+        r.readAsDataURL(e.target.files[0]);
+    }
+
+    function loadL() {
+        const s = localStorage.getItem('devLogo');
+        if(s) { const i = document.getElementById('logoImg'); i.src = s; i.style.display = 'block'; }
+    }
+
+    function filter(e) {
+        let q = document.getElementById('search').value.toLowerCase();
+        document.querySelectorAll('.portal').forEach(p => p.style.display = p.innerText.toLowerCase().includes(q) ? 'block' : 'none');
+        if(e.key === 'Enter' && q !== "") window.open(`https://www.google.com/search?q=${q}`, '_blank');
+    }
+
+    function toggleM(s) { document.getElementById('modal').style.display = s ? 'block' : 'none'; }
+    setInterval(() => { document.getElementById('clock').innerHTML = new Date().toLocaleTimeString(); }, 1000);
+</script>
+</body>
+</html>
